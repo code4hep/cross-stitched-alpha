@@ -7,6 +7,7 @@
 #include "FWCore/Framework/interface/EventSetup.h"
 #include "FWCore/Concurrency/interface/WaitingTaskWithArenaHolder.h"
 #include "FWCore/MessageLogger/interface/MessageLogger.h"
+#include "HeterogeneousCore/SonicCore/interface/sonic_utils.h"
 
 #include <string>
 #include <chrono>
@@ -29,10 +30,7 @@ public:
   void acquire(edm::Event const& iEvent, edm::EventSetup const& iSetup, edm::WaitingTaskWithArenaHolder holder) final {
     auto t0 = std::chrono::high_resolution_clock::now();
     acquire(iEvent, iSetup, client_.input());
-    auto t1 = std::chrono::high_resolution_clock::now();
-    if (!client_.debugName().empty())
-      edm::LogInfo(client_.debugName()) << "acquire() time: "
-                                        << std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
+    sonic_utils::printDebugTime(client_.debugName(), "acquire() time: ", t0);
     t_dispatch_ = std::chrono::high_resolution_clock::now();
     client_.dispatch(holder);
   }
@@ -40,17 +38,12 @@ public:
   //derived classes use a dedicated produce() interface that incorporates client_.output()
   void produce(edm::Event& iEvent, edm::EventSetup const& iSetup) final {
     //measure time between acquire and produce
-    auto t_finish = std::chrono::high_resolution_clock::now();
-    if (!client_.debugName().empty())
-      edm::LogInfo(client_.debugName())
-          << "dispatch() time: "
-          << std::chrono::duration_cast<std::chrono::microseconds>(t_finish - t_dispatch_).count();
+    sonic_utils::printDebugTime(client_.debugName(), "dispatch() time: ", t_dispatch_);
+
     auto t0 = std::chrono::high_resolution_clock::now();
     produce(iEvent, iSetup, client_.output());
-    auto t1 = std::chrono::high_resolution_clock::now();
-    if (!client_.debugName().empty())
-      edm::LogInfo(client_.debugName()) << "produce() time: "
-                                        << std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
+    sonic_utils::printDebugTime(client_.debugName(), "produce() time: ", t0);
+
     //reset client data
     client_.reset();
   }
