@@ -56,6 +56,11 @@ public:
           assert(std::abs(element.newEigenObject()(r, c) - static_cast<double>(0)) < EPS_D);
         }
       }
+
+      for (std::size_t j = 0; j < element.cArray().size(); j++) {
+        int expectedArrayValue = i * static_cast<int>(element.cArray().size()) + static_cast<int>(j);
+        assert(element.cArray()[j] == expectedArrayValue);
+      }
     }
 
     // Check Scalars
