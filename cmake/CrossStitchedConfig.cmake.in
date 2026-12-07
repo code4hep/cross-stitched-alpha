@@ -1,0 +1,34 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+# find_package() gives a config file its own policy scope, so the policies set
+# here do not leak and need no explicit PUSH/POP (which find_dependency() could
+# skip by returning early).
+if(POLICY CMP0167)
+  cmake_policy(SET CMP0167 NEW)
+endif()
+if(POLICY CMP0144)
+  cmake_policy(SET CMP0144 NEW)
+endif()
+
+# Find every package whose targets are linked directly by an exported target's
+# interface. REQUIRED/QUIET are forwarded by find_dependency(), so do not
+# specify them here. Keep versions and components in sync with the top-level
+# CMakeLists.txt. (Eigen3 is not linked by any exported target yet.)
+find_dependency(alpaka 2.2.0)
+find_dependency(Boost)
+find_dependency(fmt)
+find_dependency(Stitched)
+
+include("${CMAKE_CURRENT_LIST_DIR}/CrossStitchedAlpakaCheck.cmake")
+cross_stitched_check_alpaka_backends(_cross_stitched_alpaka_conflict)
+if(_cross_stitched_alpaka_conflict)
+  set(CrossStitched_FOUND FALSE)
+  set(CrossStitched_NOT_FOUND_MESSAGE "${_cross_stitched_alpaka_conflict}")
+  return()
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/CrossStitchedTargets.cmake")
+
+check_required_components(CrossStitched)
