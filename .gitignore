@@ -14,6 +14,10 @@ __init__.py
 # ignore files under the top level $CMSSW_BASE/src directory, but not its subdirectories
 /*
 !/*/
+# ...except the top-level CMake project file and the environment script templates
+!/CMakeLists.txt
+!/cross_stitched_env.sh.in
+!/cross_stitched_env.csh.in
 
 # ignore some IDE related files
 *.xcodeproj
