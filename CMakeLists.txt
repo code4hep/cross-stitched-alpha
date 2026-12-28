@@ -60,13 +60,12 @@ find_package(Boost REQUIRED)
 if(BUILD_TESTING)
   find_package(Catch2 3 REQUIRED)
 endif()
-# Eigen3 is not used by any target in this slice. It is required by later
-# packages (Portable, SoATemplate, ...); CrossStitchedConfig.cmake.in gains a
+# So far only tests link Eigen3. CrossStitchedConfig.cmake.in gains a
 # find_dependency(Eigen3) only when an exported target needs it.
 find_package(Eigen3 REQUIRED)
 find_package(fmt REQUIRED)
 find_package(Python3 REQUIRED COMPONENTS Interpreter Development)
-find_package(ROOT REQUIRED COMPONENTS Core RIO Hist Tree)
+find_package(ROOT REQUIRED COMPONENTS Core Hist RIO Tree)
 find_package(Stitched REQUIRED)
 
 include(GNUInstallDirs)
@@ -113,8 +112,12 @@ install(TARGETS cross_stitched_alpaka_common cross_stitched_alpaka_serial_sync
 # Packages
 # ---------------------------------------------------------------------------
 add_subdirectory(DataFormats/AlpakaCommon)
+add_subdirectory(DataFormats/Portable)
+add_subdirectory(DataFormats/SoATemplate)
+add_subdirectory(DataFormats/TrivialSerialisation)
 add_subdirectory(HeterogeneousCore/AlpakaCore)
 add_subdirectory(HeterogeneousCore/AlpakaInterface)
+add_subdirectory(HeterogeneousCore/AlpakaMath)
 add_subdirectory(HeterogeneousCore/AlpakaServices)
 
 # ---------------------------------------------------------------------------

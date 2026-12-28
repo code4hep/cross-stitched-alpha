@@ -86,19 +86,14 @@ function(_cross_stitched_add_library name)
 endfunction()
 
 # _cross_stitched_add_test(<name> SOURCES ... LIBS ...)
-# Catch2 test executable, run directly by CTest. Links Catch2::Catch2 if a
-# source provides its own main (name contains catch2_main / testCatch2Main),
-# Catch2::Catch2WithMain otherwise.
+# Test executable, run directly by CTest. Always links Catch2::Catch2WithMain:
+# the CMSSW *catch2_main* sources only define CATCH_CONFIG_MAIN, which does
+# nothing in Catch2 v3, and a test with its own main() takes precedence over
+# the one in the Catch2 static library.
 function(_cross_stitched_add_test name)
   cmake_parse_arguments(A "" "" "SOURCES;LIBS" ${ARGN})
   add_executable(${name} ${A_SOURCES})
-  set(_catch Catch2::Catch2WithMain)
-  foreach(_s ${A_SOURCES})
-    if(_s MATCHES "catch2_main|testCatch2Main")
-      set(_catch Catch2::Catch2)
-    endif()
-  endforeach()
-  target_link_libraries(${name} PRIVATE ${A_LIBS} ${_catch})
+  target_link_libraries(${name} PRIVATE ${A_LIBS} Catch2::Catch2WithMain)
   add_test(NAME ${name} COMMAND ${name})
 endfunction()
 
