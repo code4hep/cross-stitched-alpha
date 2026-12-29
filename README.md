@@ -24,6 +24,23 @@ of extraction.
 The Cross-Stitched specific changes are in `main_<YYYY>_<MM>_<DD>` branches,
 where the date denotes the tag of CMSSW extraction.
 
+## Building
+
+Cross-Stitched uses CMake.
+
+## Tests
+
+Most of the tests originating from CMSSW are enabled for the Alpaka
+serial backend. They are built by default (`-DBUILD_TESTING=ON`), and can
+be run after a full build with
+```sh
+source $(which stitched_env.sh)
+ctest --test-dir /path/to/build --output-on-failure
+```
+The tests that load plugins or run `cmsRun` need the Stitched environment.
+Tests that need components missing from Stitched are reported as
+`Not Run (Disabled)`.
+
 ## Contributing
 
 Contributions to the Alpaka and SONIC system  code itself should be made to CMSSW itself.

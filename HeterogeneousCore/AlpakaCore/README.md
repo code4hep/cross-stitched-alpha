@@ -10,7 +10,7 @@ The code in `Package/SubPackage/{interface,src,plugins,test}/alpaka` is compiled
 
 The source files with `.dev.cc` suffix are compiled with the backend-specific device compiler. The other `.cc` source files are compiled with the host compiler.
 
-The `BuildFile.xml` must contain `<flags ALPAKA_BACKENDS="1"/>` to enable the behavior described above.
+~~The `BuildFile.xml` must contain `<flags ALPAKA_BACKENDS="1"/>` to enable the behavior described above.~~ TODO: To be updated with CMake
 
 ## Overall guidelines
 
