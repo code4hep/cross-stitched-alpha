@@ -26,7 +26,7 @@ if(BUILD_TESTING)
       Eigen3::Eigen)
 
   # serial_sync tests, as <test name>:<test/alpaka source suffix>
-  # ("Heterogenous" is the spelling in the BuildFile.)
+  # ("Heterogenous" is the spelling in CMSSW.)
   foreach(_test
       TestDataFormatsPortableHeterogenous:heterogeneousDeepCopy
       TestDataFormatsPortableMultiView:SoAConstMultiView

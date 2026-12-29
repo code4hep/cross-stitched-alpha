@@ -1,8 +1,5 @@
-<!-- test the AlpakaService for the CPU serial backend -->
-<test name="testAlpakaServiceSerialSync" command="cmsRun ${LOCALTOP}/src/HeterogeneousCore/AlpakaServices/test/testAlpakaServiceSerialSync.py">
-  <use name="HeterogeneousCore/AlpakaServices"/>
-</test>
-
+<!-- Not used by the CMake build. Kept as a reference for what has not been
+     converted to CMake yet: the CUDA and ROCm tests. -->
 <!-- test the AlpakaService for the CUDA backend -->
 <test name="testAlpakaServiceCudaAsync" command="cmsRun ${LOCALTOP}/src/HeterogeneousCore/AlpakaServices/test/testAlpakaServiceCudaAsync.py">
   <!-- dependence only to trigger the unit test when NVIDIA GPU is (expected to be) present -->
