@@ -119,8 +119,16 @@ add_subdirectory(HeterogeneousCore/AlpakaInterface)
 add_subdirectory(HeterogeneousCore/AlpakaMath)
 add_subdirectory(HeterogeneousCore/AlpakaServices)
 add_subdirectory(HeterogeneousCore/Common)
+add_subdirectory(HeterogeneousCore/CUDACore)
+add_subdirectory(HeterogeneousCore/CUDAServices)
+add_subdirectory(HeterogeneousCore/CUDAUtilities)
+add_subdirectory(HeterogeneousCore/ROCmCore)
+add_subdirectory(HeterogeneousCore/ROCmServices)
+add_subdirectory(HeterogeneousCore/ROCmUtilities)
 add_subdirectory(HeterogeneousCore/SonicCore)
 add_subdirectory(HeterogeneousCore/TrivialSerialisation)
+# HeterogeneousCore/SonicTriton is not added until CROSS_STITCHED_ENABLE_TRITON
+# is supported.
 
 # ---------------------------------------------------------------------------
 # Installation and package configuration
