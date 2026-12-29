@@ -60,8 +60,6 @@ find_package(Boost REQUIRED)
 if(BUILD_TESTING)
   find_package(Catch2 3 REQUIRED)
 endif()
-# So far only tests link Eigen3. CrossStitchedConfig.cmake.in gains a
-# find_dependency(Eigen3) only when an exported target needs it.
 find_package(Eigen3 REQUIRED)
 find_package(fmt REQUIRED)
 find_package(Python3 REQUIRED COMPONENTS Interpreter Development)
@@ -113,12 +111,14 @@ install(TARGETS cross_stitched_alpaka_common cross_stitched_alpaka_serial_sync
 # ---------------------------------------------------------------------------
 add_subdirectory(DataFormats/AlpakaCommon)
 add_subdirectory(DataFormats/Portable)
+add_subdirectory(DataFormats/PortableTestObjects)
 add_subdirectory(DataFormats/SoATemplate)
 add_subdirectory(DataFormats/TrivialSerialisation)
 add_subdirectory(HeterogeneousCore/AlpakaCore)
 add_subdirectory(HeterogeneousCore/AlpakaInterface)
 add_subdirectory(HeterogeneousCore/AlpakaMath)
 add_subdirectory(HeterogeneousCore/AlpakaServices)
+add_subdirectory(HeterogeneousCore/TrivialSerialisation)
 
 # ---------------------------------------------------------------------------
 # Installation and package configuration

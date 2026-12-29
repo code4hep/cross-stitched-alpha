@@ -85,16 +85,33 @@ function(_cross_stitched_add_library name)
   endif()
 endfunction()
 
-# _cross_stitched_add_test(<name> SOURCES ... LIBS ...)
+# _cross_stitched_set_test_environment(<name> [<var=op:value> ...])
+# Prepends the build tree's lib dir (with its plugin cache) and test-plugins dir
+# to the test's LD_LIBRARY_PATH, and applies any further modifications.
+# Stitched's environment comes from the caller's shell.
+function(_cross_stitched_set_test_environment name)
+  set(_env
+    "LD_LIBRARY_PATH=path_list_prepend:${CMAKE_LIBRARY_OUTPUT_DIRECTORY}"
+    "LD_LIBRARY_PATH=path_list_prepend:${CMAKE_BINARY_DIR}/test-plugins"
+    ${ARGN})
+  set_tests_properties(${name} PROPERTIES ENVIRONMENT_MODIFICATION "${_env}")
+endfunction()
+
+# _cross_stitched_add_test(<name> [PLUGINS] SOURCES ... LIBS ...)
 # Test executable, run directly by CTest. Always links Catch2::Catch2WithMain:
 # the CMSSW *catch2_main* sources only define CATCH_CONFIG_MAIN, which does
 # nothing in Catch2 v3, and a test with its own main() takes precedence over
 # the one in the Catch2 static library.
+# PLUGINS: the test loads plugins, so it needs Stitched's environment in the
+# caller's shell and a full build (for the plugin cache).
 function(_cross_stitched_add_test name)
-  cmake_parse_arguments(A "" "" "SOURCES;LIBS" ${ARGN})
+  cmake_parse_arguments(A "PLUGINS" "" "SOURCES;LIBS" ${ARGN})
   add_executable(${name} ${A_SOURCES})
   target_link_libraries(${name} PRIVATE ${A_LIBS} Catch2::Catch2WithMain)
   add_test(NAME ${name} COMMAND ${name})
+  if(A_PLUGINS)
+    _cross_stitched_set_test_environment(${name})
+  endif()
 endfunction()
 
 # _cross_stitched_add_cmsrun_test(<name> CONFIG <file.py> [ARGS ...] [BACKEND]
@@ -108,14 +125,11 @@ function(_cross_stitched_add_cmsrun_test name)
   cmake_parse_arguments(A "BACKEND" "CONFIG;DISABLED" "ARGS" ${ARGN})
   add_test(NAME ${name}
            COMMAND ${STITCHED_EXECUTABLES_DIR}/cmsRun ${A_CONFIG} ${A_ARGS})
-  set(_env
-    "LD_LIBRARY_PATH=path_list_prepend:${CMAKE_LIBRARY_OUTPUT_DIRECTORY}"
-    "LD_LIBRARY_PATH=path_list_prepend:${CMAKE_BINARY_DIR}/test-plugins"
-    "PYTHONPATH=path_list_prepend:${STITCHED_PYTHON_BUILD_DIR}")
+  set(_env "PYTHONPATH=path_list_prepend:${STITCHED_PYTHON_BUILD_DIR}")
   if(A_BACKEND)
     list(APPEND _env "SCRAM_ALPAKA_BACKEND=set:SerialSync")
   endif()
-  set_tests_properties(${name} PROPERTIES ENVIRONMENT_MODIFICATION "${_env}")
+  _cross_stitched_set_test_environment(${name} ${_env})
   if(A_DISABLED)
     set_tests_properties(${name} PROPERTIES DISABLED TRUE)
   endif()
