@@ -1,3 +1,6 @@
+<!-- Not used by the CMake build. Kept as a reference for what has not been
+     converted to CMake yet: the CUDA tests, and the KernelStackBudget test,
+     which needs CUDA tooling and plugins. -->
 <use name="HeterogeneousCore/CUDAUtilities"/>
 <iftool name="cuda-gcc-support">
   <bin file="assert_t.cu" name="cudaAssert_t">

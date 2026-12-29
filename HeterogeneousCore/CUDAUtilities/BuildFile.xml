@@ -1,3 +1,5 @@
+<!-- Not used by the CMake build. Kept as a reference for what has not been
+     converted to CMake yet: the CUDAUtilities library. -->
 <iftool name="cuda">
   <use name="cuda"/>
   <use name="cuda-nvml"/>

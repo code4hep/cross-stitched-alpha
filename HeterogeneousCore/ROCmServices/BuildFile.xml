@@ -1,3 +1,5 @@
+<!-- Not used by the CMake build. Kept as a reference for what has not been
+     converted to CMake yet: the ROCmServices package dependencies. -->
 <use name="FWCore/ServiceRegistry"/>
 <use name="HeterogeneousCore/ROCmUtilities" source_only="true"/>
 <export>

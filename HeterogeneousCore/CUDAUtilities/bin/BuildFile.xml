@@ -1,9 +1,9 @@
+<!-- Not used by the CMake build. Kept as a reference for what has not been
+     converted to CMake yet: the CUDA versions of the programs (the fallback
+     versions are converted). -->
 <iftool name="cuda-gcc-support">
   <use name="cuda"/>
   <use name="cuda-nvml"/>
   <bin name="cudaComputeCapabilities" file="cudaComputeCapabilities.cpp isCudaDeviceSupported.cu"/>
   <bin name="cudaIsEnabled" file="cudaIsEnabled.cpp isCudaDeviceSupported.cu"/>
-<else/>
-  <bin name="cudaComputeCapabilities" file="cudaComputeCapabilities_fallback.cpp"/>
-  <bin name="cudaIsEnabled" file="cudaIsEnabled_fallback.cpp"/>
 </iftool>

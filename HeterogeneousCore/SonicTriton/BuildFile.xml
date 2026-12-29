@@ -1,3 +1,5 @@
+<!-- Not used by the CMake build. Kept as a reference for what has not been
+     converted to CMake yet: the SonicTriton library. -->
 <use name="DataFormats/Provenance" source_only="1"/>
 <use name="FWCore/ServiceRegistry"/>
 <use name="FWCore/MessageLogger"/>

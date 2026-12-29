@@ -1,3 +1,5 @@
+<!-- Not used by the CMake build. Kept as a reference for what has not been
+     converted to CMake yet: the CUDAServices library. -->
 <use name="FWCore/ServiceRegistry"/>
 <export>
   <lib name="1"/>

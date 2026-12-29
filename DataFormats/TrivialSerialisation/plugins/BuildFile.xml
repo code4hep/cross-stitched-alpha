@@ -1,5 +1,0 @@
-<library file="TrivialSerialisation.cc" name="DataFormatsTrivialSerialisationTrivialSerialisationPlugins">
-  <use name="DataFormats/TrivialSerialisation"/>
-  <use name="HeterogeneousCore/TrivialSerialisation"/>
-  <flags EDM_PLUGIN="1"/>
-</library>
