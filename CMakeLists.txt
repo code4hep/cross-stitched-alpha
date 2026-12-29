@@ -119,6 +119,7 @@ add_subdirectory(HeterogeneousCore/AlpakaInterface)
 add_subdirectory(HeterogeneousCore/AlpakaMath)
 add_subdirectory(HeterogeneousCore/AlpakaServices)
 add_subdirectory(HeterogeneousCore/Common)
+add_subdirectory(HeterogeneousCore/SonicCore)
 add_subdirectory(HeterogeneousCore/TrivialSerialisation)
 
 # ---------------------------------------------------------------------------

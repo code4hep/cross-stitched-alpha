@@ -114,6 +114,29 @@ function(_cross_stitched_add_test name)
   endif()
 endfunction()
 
+# _cross_stitched_add_test_plugin(<target> SOURCES ... LIBS ...)
+# EDM plugin used only by tests: built into ${CMAKE_BINARY_DIR}/test-plugins,
+# with its own plugin cache, and never installed. stitched_generate_plugin()
+# would install it and add it to the project's plugin cache. No python
+# configuration is generated. Does nothing without BUILD_TESTING.
+# The plugin cache is refreshed after each link; with more than one test plugin
+# these steps can run concurrently on the same cache file.
+function(_cross_stitched_add_test_plugin target)
+  cmake_parse_arguments(A "" "" "SOURCES;LIBS" ${ARGN})
+  if(NOT BUILD_TESTING)
+    return()
+  endif()
+  add_library(${target} SHARED ${A_SOURCES})
+  target_link_libraries(${target} PRIVATE ${A_LIBS})
+  set_target_properties(${target} PROPERTIES
+    PREFIX "edmplugin"
+    LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/test-plugins)
+  add_custom_command(TARGET ${target} POST_BUILD
+    COMMAND ${STITCHED_EXECUTABLES_DIR}/edmPluginRefresh $<TARGET_FILE:${target}>
+    COMMENT "Refreshing the test plugin cache for ${target}"
+    VERBATIM)
+endfunction()
+
 # _cross_stitched_add_cmsrun_test(<name> CONFIG <file.py> [ARGS ...] [BACKEND]
 #                     [DISABLED <reason>])
 # cmsRun-based test. Requires Stitched's environment (stitched_env.sh, or a
