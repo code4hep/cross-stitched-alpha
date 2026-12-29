@@ -15,10 +15,12 @@ endif()
 # Find every package whose targets are linked directly by an exported target's
 # interface. REQUIRED/QUIET are forwarded by find_dependency(), so do not
 # specify them here. Keep versions and components in sync with the top-level
-# CMakeLists.txt. (Eigen3 is not linked by any exported target yet.)
+# CMakeLists.txt.
 find_dependency(alpaka 2.2.0)
 find_dependency(Boost)
+find_dependency(Eigen3)
 find_dependency(fmt)
+find_dependency(ROOT COMPONENTS Core)
 find_dependency(Stitched)
 
 include("${CMAKE_CURRENT_LIST_DIR}/CrossStitchedAlpakaCheck.cmake")

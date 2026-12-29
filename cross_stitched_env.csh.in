@@ -1,7 +1,8 @@
 #!/bin/tcsh
 # Cross-Stitched environment setup (csh/tcsh). Source Stitched's environment
 # first (stitched_env.csh, or activate the Spack environment that provides it):
-# this script only prepends Cross-Stitched's own lib, python and bin directories.
+# this script only prepends Cross-Stitched's own lib, python, bin and include
+# directories (include for ROOT, to autoload the headers of the dictionaries).
 #
 # Like stitched_env.csh, the install prefix is fixed at configure time
 # (CMAKE_INSTALL_PREFIX); `cmake --install --prefix` does not change it.
@@ -10,6 +11,7 @@
 setenv CROSS_STITCHED_BASE @CROSS_STITCHED_CSH_Q_PREFIX@
 setenv CROSS_STITCHED_LIB "${CROSS_STITCHED_BASE}/@CMAKE_INSTALL_LIBDIR@"
 setenv CROSS_STITCHED_BIN "${CROSS_STITCHED_BASE}/@CMAKE_INSTALL_BINDIR@"
+setenv CROSS_STITCHED_INCLUDE "${CROSS_STITCHED_BASE}/@CMAKE_INSTALL_INCLUDEDIR@"
 setenv CROSS_STITCHED_PYTHON "${CROSS_STITCHED_BASE}/@STITCHED_INSTALL_PYTHONDIR@"
 
 if ( ! $?LD_LIBRARY_PATH ) then
@@ -28,4 +30,10 @@ if ( ! $?PATH ) then
     setenv PATH "${CROSS_STITCHED_BIN}"
 else
     setenv PATH "${CROSS_STITCHED_BIN}:${PATH}"
+endif
+
+if ( ! $?ROOT_INCLUDE_PATH ) then
+    setenv ROOT_INCLUDE_PATH "${CROSS_STITCHED_INCLUDE}"
+else
+    setenv ROOT_INCLUDE_PATH "${CROSS_STITCHED_INCLUDE}:${ROOT_INCLUDE_PATH}"
 endif
